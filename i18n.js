@@ -318,11 +318,6 @@ window.I18N = {
      "Een complete website ontworpen, gebouwd en gelanceerd voor een sportschool in Angola, inclusief commercieel voorstel."
     ],
     [
-     "Concept · Trouwlocatie",
-     "Trouw- en eventlocatie, Noord-Brabant.",
-     "Conceptwebsite voor een trouw- en eventlocatie: sfeervolle beelden, arrangementen en een eenvoudige aanvraag voor een bezichtiging."
-    ],
-    [
      "Bewijs · Instagram",
      "Eén organische post voor Paul G Gym.",
      "14.045 weergaven en 10.027 unieke kijkers, zonder betaalde promotie. Bron: Instagram Insights, 18–25 november 2026."
@@ -706,11 +701,6 @@ window.I18N = {
      "Website · Gym",
      "Paul G Gym, Luanda.",
      "A complete website designed, built and launched for a gym in Angola, together with a commercial proposal."
-    ],
-    [
-     "Concept · Wedding venue",
-     "Wedding and event venue, North Brabant.",
-     "Concept website for a wedding and event venue: atmospheric visuals, packages and a simple way to request a viewing."
     ],
     [
      "Proof · Instagram",
@@ -1098,11 +1088,6 @@ window.I18N = {
      "Un site complet conçu, développé et mis en ligne pour une salle de sport en Angola, avec une proposition commerciale."
     ],
     [
-     "Concept · Lieu de mariage",
-     "Lieu de mariage et d'événements, Brabant-Septentrional.",
-     "Site concept pour un lieu de mariage et d'événements : visuels d'ambiance, formules et demande de visite simplifiée."
-    ],
-    [
      "Preuve · Instagram",
      "Une seule publication organique pour Paul G Gym.",
      "14 045 vues et 10 027 spectateurs uniques, sans promotion payante. Source : Instagram Insights, 18–25 novembre 2026."
@@ -1487,11 +1472,6 @@ window.I18N = {
      "Website · Ginásio",
      "Paul G Gym, Luanda.",
      "Website completo desenhado, desenvolvido e publicado para um ginásio em Angola, com proposta comercial."
-    ],
-    [
-     "Conceito · Espaço para casamentos",
-     "Espaço de casamentos e eventos, Brabante do Norte.",
-     "Website conceito para um espaço de casamentos e eventos: imagens com ambiente, pacotes e pedido de visita simplificado."
     ],
     [
      "Prova · Instagram",
