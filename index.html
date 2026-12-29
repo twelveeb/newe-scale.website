@@ -89,12 +89,12 @@ main{transition:opacity .3s,filter .3s}main.out{opacity:0;filter:blur(6px)}
 .pill{display:inline-block;background:#fff;color:#000;border-radius:99px;padding:10px 20px;font-size:14px;font-weight:600}
 .screen .r{position:relative;background:radial-gradient(circle at 60% 40%,rgba(96,165,250,.35),transparent 60%)}
 .card{position:absolute;background:rgba(255,255,255,.08);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px 16px;font-size:13.5px;display:flex;gap:12px;align-items:center;animation:fl 6s ease-in-out infinite}
-.card i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;flex:none}
+.card i{width:38px;height:38px;display:grid;place-items:center;font-style:normal;flex:none}.card i img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
 .card strong{display:block;font-size:14px}.card span{color:rgba(255,255,255,.6)}
-.c1{top:16%;left:10%}.c1 i{background:#25D366}.c2{top:44%;right:8%;animation-delay:-2s}.c2 i{background:var(--blue)}.c3{bottom:12%;left:18%;animation-delay:-4s}.c3 i{background:#fff;color:#000}
+.c1{top:16%;left:10%}.c2{top:44%;right:8%;animation-delay:-2s}.c3{bottom:12%;left:18%;animation-delay:-4s}
 @keyframes fl{50%{transform:translateY(-12px)}}
 .graph{position:absolute;inset:auto 0 0 0;height:45%}
-@media(max-width:760px){.screen{grid-template-columns:1fr}.screen .r{min-height:300px}.screen .l{padding:32px 24px}.hero{padding-top:120px}}
+@media(max-width:760px){.screen{grid-template-columns:1fr}.screen .r{min-height:360px}.card{background:rgba(14,26,56,.82)}.c1{top:5%;left:6%}.c2{top:36%;right:5%}.c3{top:auto;bottom:7%;left:10%}.screen .l{padding:32px 24px}.hero{padding-top:120px}}
 
 /* scroll-lit statement */
 .say{background:#000;padding:clamp(120px,18vw,220px) 0}
@@ -124,7 +124,26 @@ main{transition:opacity .3s,filter .3s}main.out{opacity:0;filter:blur(6px)}
 .ad .cta b{background:var(--blue);color:#fff;padding:7px 12px;border-radius:8px;font-size:12.5px;white-space:nowrap}
 .feed{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(360px,100%)}
 .feed div{aspect-ratio:4/5;border-radius:12px;display:grid;place-items:end start;padding:10px;font-size:12px;font-weight:700;line-height:1.15;color:#fff}
-@media(max-width:860px){.fgrid{grid-template-columns:1fr;gap:0}.sticky{top:76px;height:46vh;z-index:1}.st{min-height:auto;padding:60px 0;opacity:1}.sticky{height:max(46vh,330px)}.sticky{box-shadow:0 -24px 0 0 #fff,0 24px 0 0 #fff,0 0 0 8px #fff}.vis{padding:14px}.ad{width:min(210px,100%)}.ad .cta b{padding:6px 9px;font-size:11.5px}.ad .top{padding:8px 10px}.ad .img{font-size:22px;padding:12px}.ad .cta{padding:8px 10px;font-size:11px;gap:6px;line-height:1.2}.ad .cta b{padding:6px 8px;font-size:11px;flex:none}.feed{width:min(270px,100%);gap:6px}.feed div{font-size:10.5px;padding:7px}}
+/* desktop: visual only in the sticky panel */
+.mv{display:none}
+/* mobile: no sticky. Each feature carries its own visual, stacked above the text */
+@media(max-width:860px){
+.fhead{margin-bottom:34px}
+.fgrid{grid-template-columns:1fr;gap:0}
+.sticky{display:none}
+.st{min-height:auto;padding:0 0 56px;opacity:1}
+.st:last-child{padding-bottom:0}
+.st h3{font-size:clamp(26px,7.4vw,32px);margin-bottom:12px}
+.st p{font-size:17px;max-width:none}
+.mv{display:grid;place-items:center;position:relative;overflow:hidden;border-radius:26px;background:var(--navy);margin-bottom:26px;min-height:clamp(250px,70vw,300px);padding:24px 14px;color:#fff}
+.mv::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 40%,rgba(37,99,235,.35),transparent 70%);pointer-events:none}
+.mv>*{position:relative;transition:opacity .7s var(--ease) .15s,transform .9s var(--ease) .15s;opacity:0;transform:translateY(22px) scale(.95)}
+.mv.in>*{opacity:1;transform:none}
+.mv .feed div{opacity:0;transform:scale(.8);transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.mv.in .feed div{opacity:1;transform:none}
+.mv.in .feed div:nth-child(1){transition-delay:.25s}.mv.in .feed div:nth-child(2){transition-delay:.33s}.mv.in .feed div:nth-child(3){transition-delay:.41s}.mv.in .feed div:nth-child(4){transition-delay:.49s}.mv.in .feed div:nth-child(5){transition-delay:.57s}.mv.in .feed div:nth-child(6){transition-delay:.65s}
+.mv .ad{width:min(200px,72%)}.mv .ad .img{aspect-ratio:1/.8;font-size:21px}.mv .mini{max-width:300px;padding:16px;border-radius:16px}.mv .mini .h{height:84px;margin-bottom:10px}.mv .mini .bt{margin-top:12px}
+.vis{padding:14px}.ad{width:min(210px,100%)}.ad .cta b{padding:6px 9px;font-size:11.5px}.ad .top{padding:8px 10px}.ad .img{font-size:22px;padding:12px}.ad .cta{padding:8px 10px;font-size:11px;gap:6px;line-height:1.2}.ad .cta b{padding:6px 8px;font-size:11px;flex:none}.feed{width:min(270px,100%);gap:6px}.feed div{font-size:10.5px;padding:7px}}
 
 /* marquee */
 .who{padding:0 0 clamp(90px,10vw,140px);overflow:hidden}
@@ -299,6 +318,12 @@ const eur=n=>lang==='en'?`€${n}`:lang==='nl'?`€ ${n}`:`${n} €`;
 const hero=(p)=>`<header class="phero"><span class="wm lg" aria-hidden="true"></span><div class="wrap tx"><p class="kick">${p.kick}</p><h1>${p.h}</h1><p class="lead">${p.lead}</p></div></header>`;
 const band=()=>`<section class="band"><div class="wrap rv"><h2>${T.band[0]}</h2><p>${T.band[1]}</p><a class="btn b-white" href="#contact">${T.band[2]}</a></div></section>`;
 
+const FV=(h,i)=>[
+  `<div class="mini"><div class="h"></div><div class="row" style="width:80%"></div><div class="row" style="width:60%"></div><div class="row" style="width:70%"></div><div class="bt"><span style="background:#000">${h.mock[3]}</span><span style="background:#25D366">WhatsApp</span></div></div>`,
+  `<div class="ad"><div class="top"><i></i><div>${h.ad[0]}<small>${h.ad[1]}</small></div></div><div class="img">${h.ad[2]}</div><div class="cta">${h.ad[3]}<b>${h.ad[4]}</b></div></div>`,
+  `<div class="feed">${h.feed.map((t,k)=>`<div style="background:${['#0A1733','#000','#2563EB','#60A5FA','#0A1733','#000'][k]}">${t}</div>`).join('')}</div>`
+][i];
+
 const V={
 home:()=>{const h=T.home,n=h.h1.length;return `
 <header class="hero">
@@ -314,7 +339,7 @@ home:()=>{const h=T.home,n=h.h1.length;return `
       <div class="l"><small>${h.mock[0]}</small><h4>${h.mock[1]}</h4><p>${h.mock[2]}</p><span class="pill">${h.mock[3]}</span></div>
       <div class="r">
         <svg class="graph" viewBox="0 0 400 160" preserveAspectRatio="none"><defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60A5FA" stop-opacity=".45"/><stop offset="1" stop-color="#60A5FA" stop-opacity="0"/></linearGradient></defs><path d="M0 140 C60 130 90 120 140 100 S230 90 270 60 S350 30 400 12 V160 H0Z" fill="url(#gf)"/><path d="M0 140 C60 130 90 120 140 100 S230 90 270 60 S350 30 400 12" fill="none" stroke="#60A5FA" stroke-width="2.5"/></svg>
-        ${h.cards.map(([a,b],i)=>`<div class="card c${i+1}"><i>${['✓','↗','★'][i]}</i><div><strong>${a}</strong><span>${b}</span></div></div>`).join('')}
+        ${h.cards.map(([a,b],i)=>`<div class="card c${i+1}"><i><img src="${['ico-whatsapp.png','ico-instagram.png','ico-maps.png'][i]}" alt="${['WhatsApp','Instagram','Google Maps'][i]}" width="36" height="36" loading="eager" decoding="async"></i><div><strong>${a}</strong><span>${b}</span></div></div>`).join('')}
       </div>
     </div>
   </div></div>
@@ -324,11 +349,9 @@ home:()=>{const h=T.home,n=h.h1.length;return `
   <div class="fhead rv"><p class="kick">${h.featKick}</p><h2 class="h2">${h.featH}</h2></div>
   <div class="fgrid">
     <div class="sticky">
-      <div class="vis on" data-v="0"><div class="mini"><div class="h"></div><div class="row" style="width:80%"></div><div class="row" style="width:60%"></div><div class="row" style="width:70%"></div><div class="bt"><span style="background:#000">${h.mock[3]}</span><span style="background:#25D366">WhatsApp</span></div></div></div>
-      <div class="vis" data-v="1"><div class="ad"><div class="top"><i></i><div>${h.ad[0]}<small>${h.ad[1]}</small></div></div><div class="img">${h.ad[2]}</div><div class="cta">${h.ad[3]}<b>${h.ad[4]}</b></div></div></div>
-      <div class="vis" data-v="2"><div class="feed">${h.feed.map((t,i)=>`<div style="background:${['#0A1733','#000','#2563EB','#60A5FA','#0A1733','#000'][i]}">${t}</div>`).join('')}</div></div>
+      ${[0,1,2].map(i=>`<div class="vis${i?'':' on'}" data-v="${i}">${FV(h,i)}</div>`).join('')}
     </div>
-    <div>${h.feats.map(([a,b,l],i)=>`<div class="st${i?'':' on'}" data-s="${i}"><h3>${a}</h3><p>${b}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
+    <div>${h.feats.map(([a,b,l],i)=>`<div class="st${i?'':' on'}" data-s="${i}"><div class="mv rv">${FV(h,i)}</div><h3>${a}</h3><p>${b}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
   </div>
 </div></section>
 <section class="lt who"><h2 class="rv">${h.whoH}</h2><div class="mq">${[...h.who,...h.who].map(w=>`<span>${w}</span>`).join('')}</div></section>
